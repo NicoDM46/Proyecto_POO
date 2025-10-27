@@ -1,5 +1,4 @@
-
-@startuml
+@startuml cine
 skinparam classAttributeIconSize 0
 skinparam shadowing false
 skinparam classFontSize 12
@@ -85,7 +84,7 @@ class Imagenes {
 }
 
 ' ==== Relaciones ====
-Cliente "1" --> "many" Reservas
+Cliente "1" --> "muchos" Reservas
 Reservas --> Sala
 Reservas --> Pelicula
 Pelicula --> Imagenes
