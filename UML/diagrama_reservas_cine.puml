@@ -1,0 +1,95 @@
+
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam classFontSize 12
+skinparam classBackgroundColor #F9F9F9
+skinparam classBorderColor #333
+skinparam arrowColor #333
+
+' ==== Clases principales ====
+class Cliente {
+    - nombre: str
+    - email: str
+    - telefono: int
+    - reservas: list<Reservas>
+    + __init__(nombre: str, email: str, telefono: int)
+    + agregar_reserva(reserva: Reservas)
+    + mostrar_reservas()
+    + cancelar_reserva(reserva: Reservas)
+    + reservas_activas(): list<Reservas>
+}
+
+class Reservas {
+    - cliente: Cliente
+    - sala: Sala
+    - pelicula: Pelicula
+    - asiento: int
+    - fecha_hora_proyeccion: datetime
+    - fecha_hora_reserva: datetime
+    - confirmada: bool
+    - fecha_hora_confirmacion: datetime
+    + __init__(cliente: Cliente, sala: Sala, pelicula: Pelicula, asiento: int, fecha_hora_proyeccion: datetime)
+    + confirmar_reserva(): bool
+    + mostrar_reserva()
+}
+
+class Sala {
+    - numero: int
+    - capacidad: int
+    - id: int
+    - asientos: list<bool>
+    + ocupar_asiento(num_asiento: int): bool
+    + liberar_asiento(num_asiento: int)
+    + asientos_disponibles(): list<int>
+    + __str__(): str
+}
+
+class SalaComun {
+    - tipo = "Común"
+    - precio_base = 1000
+}
+
+class SalaVIP {
+    - tipo = "VIP"
+    - precio_base = 2000
+    - servicios_extra: list
+}
+
+class SalaSuperVIP {
+    - tipo = "Super VIP"
+    - precio_base = 3500
+    - servicios_extra: list
+}
+
+class Pelicula {
+    - titulo: str
+    - duracion_min: int
+    - genero: str
+    - clasificacion: str
+    - imagenes_por_fecha: dict
+    - funciones: list<dict>
+    - id: int
+    + obtener_imagen(fecha: datetime, ancho=200, alto=300)
+    + agregar_funcion(sala: Sala, fecha_hora: datetime)
+    + mostrar_funciones()
+    + __str__(): str
+}
+
+class Imagenes {
+    - ruta: str
+    - ancho: int
+    - alto: int
+    - _imagen_tk: ImageTk.PhotoImage
+    + cargar(): ImageTk.PhotoImage
+}
+
+' ==== Relaciones ====
+Cliente "1" --> "many" Reservas
+Reservas --> Sala
+Reservas --> Pelicula
+Pelicula --> Imagenes
+Sala <|-- SalaComun
+Sala <|-- SalaVIP
+Sala <|-- SalaSuperVIP
+@enduml
